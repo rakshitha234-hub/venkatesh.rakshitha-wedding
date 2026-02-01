@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mithun & Rakshitha Wedding</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+  background:#000;
+  color:#fff;
+}
+
+.section{
+  min-height:100vh;
+  width:100%;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  position:relative;
+}
+
+.section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+}
+
+.content{position:relative; z-index:1;}
+
+/* Headings cursive */
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:8vw;
+  margin-bottom:12px;
+}
+
+/* Names and text */
+h2{
+  font-size:5vw;
+  margin:6px 0;
+}
+
+/* Countdown */
+.countdown{
+  margin-top:20px;
+  font-size:4vw;
+  font-weight:500;
+}
+
+/* QR */
+.qr img{
+  margin-top:25px;
+  width:180px;
+  background:#fff;
+  padding:10px;
+  border-radius:12px;
+}
+
+/* Buttons */
+.controls{
+  position:fixed; top:15px; right:15px; z-index:999;
+}
+.controls button{
+  display:block;
+  margin-bottom:10px;
+  border:none;
+  border-radius:50%;
+  width:48px; height:48px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* Location button */
+.location-btn{
+  display:inline-block;
+  padding:12px 22px;
+  background:#ffffff;
+  color:#000;
+  font-size:16px;
+  font-weight:500;
+  border-radius:25px;
+  text-decoration:none;
+  margin-top:20px;
+}
+
+/* Waiting message */
+.waiting-msg{
+  margin-top:20px;
+  font-size:4vw;
+  color:#fff;
+}
+
+/* Language toggle */
+.lang-toggle{
+  position:fixed;
+  top:15px;
+  left:15px;
+  padding:8px 14px;
+  border:none;
+  border-radius:12px;
+  background:#fff;
+  color:#000;
+  font-weight:500;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" autoplay loop>
+  <source src="music.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- Controls -->
+<div class="controls">
+  <button onclick="toggleMusic()">🔊</button>
+  <button onclick="shareInvite()">📤</button>
+</div>
+
+<!-- Language Toggle -->
+<button class="lang-toggle" onclick="toggleLang()">🌐 EN / ಕನ್ನಡ</button>
+
+<!-- Sections -->
+<section class="section" style="background-image:url('images/welcome.jpg.jpeg')">
+  <div class="content">
+    <h1 id="title">💌Wedding Invitation</h1>
+    <h2 id="groom">Mithun G N (Venkatesh G N)</h2>
+    <h2>weds❤️</h2>
+    <h2 id="bride">Rakshitha G C</h2>
+  </div>
+</section>
+
+<section class="section" style="background-image:url('images/reception.jpg.jpeg')">
+  <div class="content">
+    <h1 id="receptionTitle">🎉Reception</h1>
+    <h2 id="receptionDate">7 • 01 • 2026</h2>
+    <h2 id="receptionTime">7:00 PM onwards</h2>
+  </div>
+</section>
+
+<section class="section" style="background-image:url('images/muhurtham.jpg.jpeg')">
+  <div class="content">
+    <h1 id="muhurthumTitle">🪔 Muhurthum</h1>
+    <h2 id="muhurthumDate">8 • 01 • 2026</h2>
+    <h2 id="muhurthumTime">10:30 AM – 11:15 AM</h2>
+    <div class="countdown" id="countdown">Loading...</div>
+  </div>
+</section>
+
+<section class="section" style="background-image:url('images/venue.jpg.jpeg')">
+  <div class="content">
+    <h1 id="venueTitle">📍 Wedding Venue</h1>
+    <h2 id="venueName">AVK Convention Hall</h2>
+    <h2 id="venueAddress">Vivekananda Road, Gubbi</h2>
+
+    <div class="qr"> 
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://maps.google.com/?q=AVK+Convention+Hall+Gubbi">
+    </div>
+
+    <a class="location-btn" href="https://maps.google.com/?q=AVK+Convention+Hall+Gubbi" target="_blank">
+      📍 Tap to Locate
+    </a>
+
+    <div class="waiting-msg" id="waitingMsg">We are waiting for your gracious presence 💛</div>
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  /* MUSIC */
+  const music = document.getElementById("bgMusic");
+  window.toggleMusic = function(){
+    music.paused ? music.play() : music.pause();
+  };
+
+  /* SHARE */
+  window.shareInvite = function(){
+    const text =
+      "You are invited to the wedding of Mithun & Rakshitha.\n" +
+      "Reception: 7 Jan 2026, 7 PM\n" +
+      "Muhurthum: 8 Jan 2026, 10:30 AM\n\n" +
+      window.location.href;
+
+    if(navigator.share){
+      navigator.share({ text });
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+  };
+
+  /* COUNTDOWN */
+  const countdownEl = document.getElementById("countdown");
+  function updateCountdown(){
+    const now = new Date().getTime();
+    const target = new Date(2026,0,8,10,30).getTime();
+    const diff = target - now;
+    if(diff<=0){
+      countdownEl.innerText="Muhurthum has arrived";
+      return;
+    }
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff/(1000*60*60))%24);
+    const minutes = Math.floor((diff/(1000*60))%60);
+    const seconds = Math.floor((diff/1000)%60);
+    countdownEl.innerText=
+      days + " Days " +
+      hours + " Hours " +
+      minutes + " Minutes " +
+      seconds + " Seconds";
+  }
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+
+  /* LANGUAGE TOGGLE */
+  let lang = 'en';
+  const enTexts = {
+    title:"💌 Wedding Invitation",
+    groom:"Mithun G N (Venkatesh G N)",
+    bride:"Rakshitha G C",
+    receptionTitle:"🎉 Reception",
+    receptionDate:"7 • 01 • 2026",
+    receptionTime:"7:00 PM onwards",
+    muhurthumTitle:"🪔 Muhurthum",
+    muhurthumDate:"8 • 01 • 2026",
+    muhurthumTime:"10:30 AM – 11:15 AM",
+    venueTitle:"📍 Wedding Venue",
+    venueName:"AVK Convention Hall",
+    venueAddress:"Vivekananda Road, Gubbi",
+    waitingMsg:"We are waiting for your gracious presence 💛"
+  };
+
+  const knTexts = {
+    title:"💌 ವಿವಾಹ ಆಹ್ವಾನ",
+    groom:"ಮಿಥುನ್ ಜಿ ಎನ್ (ವೆಂಕಟೇಶ್ ಜಿ ಎನ್)",
+    bride:"ರಕ್ಷಿತಾ ಜಿ ಸಿ",
+    receptionTitle:"🎉 ಸ್ವಾಗತ ಸಮಾರಂಭ",
+    receptionDate:"7 • 01 • 2026",
+    receptionTime:"ಸಂಜೆ 7:00 ಗಂಟೆಯಿಂದ",
+    muhurthumTitle:"🪔 ಮುಹೂರ್ತ",
+    muhurthumDate:"8 • 01 • 2026",
+    muhurthumTime:"ಬೆಳಿಗ್ಗೆ 10:30 – 11:15",
+    venueTitle:"📍 ವಿವಾಹ ಸ್ಥಳ",
+    venueName:"ಎಎವಿಕೆ ಕಾನ್ವೆಂಷನ್ ಹಾಲ್",
+    venueAddress:"ವಿವೇಕಾನಂದ ರಸ್ತೆ, ಗುಬ್ಬಿ",
+    waitingMsg:"ನಿಮ್ಮ ಸಾನ್ನಿಧ್ಯಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದೇವೆ 💛"
+  };
+
+  window.toggleLang = function(){
+    lang = lang==='en' ? 'kn' : 'en';
+    const t = lang==='en' ? enTexts : knTexts;
+    document.getElementById("title").innerText = t.title;
+    document.getElementById("groom").innerText = t.groom;
+    document.getElementById("bride").innerText = t.bride;
+    document.getElementById("receptionTitle").innerText = t.receptionTitle;
+    document.getElementById("receptionDate").innerText = t.receptionDate;
+    document.getElementById("receptionTime").innerText = t.receptionTime;
+    document.getElementById("muhurthumTitle").innerText = t.muhurthumTitle;
+    document.getElementById("muhurthumDate").innerText = t.muhurthumDate;
+    document.getElementById("muhurthumTime").innerText = t.muhurthumTime;
+    document.getElementById("venueTitle").innerText = t.venueTitle;
+    document.getElementById("venueName").innerText = t.venueName;
+    document.getElementById("venueAddress").innerText = t.venueAddress;
+    document.getElementById("waitingMsg").innerText = t.waitingMsg;
+  };
+
+});
+</script>
+
+</body>
+</html>
